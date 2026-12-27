@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizPulse — Online Quiz Application</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <span class="brand-name">QuizPulse</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Setup Screen -->
+      <section id="setup-screen" class="card screen active" aria-labelledby="setup-heading">
+        <div class="hero">
+          <h1 id="setup-heading">Test Your Knowledge</h1>
+          <p class="subtitle">Choose a topic, difficulty, and pace to start your quiz.</p>
+        </div>
+
+        <form id="quiz-form" class="setup-form">
+          <div class="form-group">
+            <label for="category-select">Category</label>
+            <select id="category-select">
+              <option value="all">All Categories (Mixed)</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Science & Tech">Science &amp; Tech</option>
+              <option value="General Knowledge">General Knowledge</option>
+              <option value="History & Geography">History &amp; Geography</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="difficulty-select">Difficulty</label>
+              <select id="difficulty-select">
+                <option value="all">All Levels</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="count-select">Questions</label>
+              <select id="count-select">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group toggle-group">
+            <label class="toggle-label" for="timer-toggle">
+              <span>30s Timer per Question</span>
+              <input type="checkbox" id="timer-toggle" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Start Quiz</button>
+        </form>
+
+        <div id="highscore-panel" class="highscore-panel hidden">
+          <div class="highscore-header">
+            <h2>Recent High Scores</h2>
+            <button id="clear-scores-btn" class="text-btn" type="button">Clear</button>
+          </div>
+          <ul id="highscore-list" class="highscore-list"></ul>
+        </div>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section id="quiz-screen" class="card screen" aria-live="polite">
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span id="question-counter" class="badge">Question 1 / 10</span>
+            <span id="category-badge" class="badge badge-muted">Web Development</span>
+            <span id="difficulty-badge" class="badge badge-diff">Medium</span>
+          </div>
+          <div class="quiz-stats">
+            <span class="stat-pill" title="Current Score">Score: <strong id="score-display">0</strong></span>
+            <span class="stat-pill" title="Current Streak">🔥 <strong id="streak-display">0</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div id="timer-row" class="timer-row">
+          <div class="timer-track">
+            <div id="timer-bar" class="timer-fill"></div>
+          </div>
+          <span id="timer-text" class="timer-text">30s</span>
+        </div>
+
+        <h2 id="question-text" class="question-text">Question text goes here</h2>
+
+        <div id="options-container" class="options-grid" role="radiogroup" aria-label="Answer options"></div>
+
+        <div id="feedback-box" class="feedback-box hidden">
+          <p id="feedback-title" class="feedback-title"></p>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+        </div>
+
+        <div class="quiz-footer">
+          <button id="quit-btn" class="btn btn-ghost" type="button">Quit</button>
+          <button id="next-btn" class="btn btn-primary hidden" type="button">Next Question →</button>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="results-screen" class="card screen" aria-labelledby="results-heading">
+        <div class="results-hero">
+          <div class="score-ring" id="score-ring">
+            <span id="final-percent" class="score-percent">0%</span>
+          </div>
+          <h1 id="results-heading">Quiz Complete!</h1>
+          <p id="results-message" class="subtitle"></p>
+        </div>
+
+        <div class="results-stats">
+          <div class="result-stat">
+            <span class="result-label">Score</span>
+            <strong id="final-score" class="result-value">0 / 10</strong>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Best Streak</span>
+            <strong id="final-streak" class="result-value">0</strong>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Time Taken</span>
+            <strong id="final-time" class="result-value">0s</strong>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="play-again-btn" class="btn btn-primary" type="button">Play Again</button>
+          <button id="change-settings-btn" class="btn btn-secondary" type="button">Change Settings</button>
+        </div>
+
+        <div class="review-section">
+          <h2>Answer Review</h2>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
